@@ -20,6 +20,8 @@ app.use("/api/contacts", contactRoutes);
 
 const userRoutes = require("./Routes/UserRoutes");
 app.use("/api/users", userRoutes);
+app.use("/uploads", express.static("uploads"));
+
 
 const adminRoutes = require("./Routes/AdminRoutes");
 app.use("/api/admins", adminRoutes);

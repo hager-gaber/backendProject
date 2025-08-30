@@ -34,12 +34,15 @@ const signup = async (req, res) => {
       });
     }
 
+   const photo = req.file ? `${req.protocol}://${req.get("host")}/uploads/${req.file.filename}` : null;
+
     const hashedPassword = await bcrypt.hash(password, 10);
     const user = await User.create({
       name,
       email,
       password: hashedPassword,
       role,
+      photo
     });
 
     const token = jwt.sign(
@@ -56,7 +59,7 @@ const signup = async (req, res) => {
   } catch (error) {
     res.status(400).json({
       status: "fail",
-      message: `Error in signup: ${error.message}`,
+      message: 'Error in signup: ${error.message}',
     });
   }
 };
